@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiscalité Sortie AV · Cécile Léglise</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;0,800;1,700;1,800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c1:#062e28; --c2:#084d3f; --c3:#0a6e5c;
+  --c4:#0d8c74; --c5:#12b090; --c6:#8dd4c4;
+  --bg:#f2f9f7; --card:#fff; --border:#cde8e1;
+  --text:#062e28; --muted:#4e7d72;
+  --ff:'Figtree',system-ui,sans-serif;
+  --fs:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--fs);background:var(--bg);color:var(--text);min-height:100vh;padding:48px 36px 80px;}
+
+/* HEADER */
+.hdr{max-width:660px;margin-bottom:36px;}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--c4);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.eyebrow::after{content:'';flex:1;height:1px;background:var(--border);}
+.hdr h1{font-family:var(--ff);font-size:clamp(26px,3.8vw,40px);font-weight:800;line-height:1.08;color:var(--c1);margin-bottom:14px;}
+.hdr h1 .accent{font-style:italic;color:var(--c5);display:block;}
+.hdr p{font-size:13.5px;line-height:1.75;color:var(--muted);max-width:560px;}
+
+/* KPI STRIP */
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px;}
+@media(max-width:900px){.kpi-strip{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:500px){.kpi-strip{grid-template-columns:1fr;}}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;position:relative;overflow:hidden;}
+.kpi::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--kpi-accent,var(--c5));}
+.kpi .dot{position:absolute;right:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--kpi-accent,var(--c5));opacity:.12;}
+.kpi-tag{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.kpi-val{font-family:var(--ff);font-size:20px;font-weight:700;color:var(--c1);line-height:1;margin-bottom:5px;}
+.kpi-sub{font-size:11.5px;color:var(--muted);}
+.kpi.dark{background:var(--c2);border-color:var(--c2);}
+.kpi.dark .kpi-tag{color:var(--c6);opacity:.65;}
+.kpi.dark .kpi-val{color:#fff;}
+.kpi.dark .kpi-sub{color:var(--c6);opacity:.7;}
+.kpi.dark::after{background:var(--c5);}
+.kpi.dark .dot{background:var(--c5);}
+
+/* TABLEAU */
+.table-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 30px;margin-bottom:20px;overflow-x:auto;}
+.table-tag{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+table{width:100%;border-collapse:collapse;}
+thead tr{border-bottom:2px solid var(--border);}
+th{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 16px 14px;text-align:right;}
+th:first-child{text-align:left;}
+tbody tr{border-bottom:1px solid var(--border);}
+tbody tr:last-child{border-bottom:none;}
+tbody tr.total-row{background:color-mix(in srgb,var(--c5) 6%,white);border-top:2px solid var(--c5);}
+tbody tr.total-row td{font-family:var(--ff);font-weight:700;font-size:15px;color:var(--c1);padding:18px 16px;}
+td{font-size:13px;color:var(--text);padding:16px;text-align:right;white-space:nowrap;}
+td:first-child{text-align:left;font-weight:500;}
+.tag-contrat{display:inline-flex;align-items:center;gap:7px;}
+.tag-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.val-neg{color:#c0392b;font-weight:600;}
+.val-pos{color:var(--c3);font-weight:600;}
+.val-muted{color:var(--muted);}
+
+/* HERO DARK */
+.hero{background:linear-gradient(130deg,var(--c1) 0%,var(--c2) 55%,var(--c3) 100%);border-radius:18px;padding:36px 40px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;}
+.hero-left{}
+.hero-eyebrow{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--c5);margin-bottom:10px;}
+.hero-title{font-family:var(--ff);font-size:21px;font-weight:700;color:var(--c6);margin-bottom:10px;line-height:1.25;}
+.hero-body{font-size:13px;color:rgba(141,212,196,.65);line-height:1.65;max-width:400px;}
+.hero-right{text-align:right;}
+.hero-label{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c5);opacity:.65;margin-bottom:6px;}
+.hero-amount{font-family:var(--ff);font-size:clamp(36px,5vw,58px);font-weight:800;color:#fff;line-height:1;}
+.hero-sub{font-size:14px;color:var(--c5);margin-top:6px;}
+@media(max-width:640px){.hero{flex-direction:column;}.hero-right{text-align:left;}}
+
+/* TRIO */
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px;}
+@media(max-width:640px){.trio{grid-template-columns:1fr;}}
+.sc{border-radius:14px;padding:22px 24px;border:1px solid var(--border);}
+.sc.n{background:var(--card);}
+.sc.h{background:var(--c2);border-color:var(--c2);}
+.sc.r{background:var(--card);border-color:#e8c5c5;}
+.sc-tag{font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+.sc.n .sc-tag{color:var(--muted);}
+.sc.h .sc-tag{color:var(--c6);opacity:.65;}
+.sc.r .sc-tag{color:#c0392b;opacity:.8;}
+.sc-val{font-family:var(--ff);font-size:27px;font-weight:800;line-height:1;margin-bottom:5px;}
+.sc.n .sc-val{color:var(--c1);}
+.sc.h .sc-val{color:#fff;}
+.sc.r .sc-val{color:#c0392b;}
+.sc-sub{font-size:12px;}
+.sc.n .sc-sub{color:var(--muted);}
+.sc.h .sc-sub{color:var(--c6);opacity:.7;}
+.sc.r .sc-sub{color:#c0392b;opacity:.75;}
+
+/* CONTRAT CARDS */
+.contrats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+@media(max-width:800px){.contrats{grid-template-columns:1fr;}}
+.cc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 24px;position:relative;overflow:hidden;}
+.cc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--cc-color,var(--c5));}
+.cc-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;}
+.cc-name{font-family:var(--ff);font-size:15px;font-weight:700;color:var(--c1);}
+.cc-company{font-size:11px;color:var(--muted);margin-top:2px;}
+.cc-badge{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:color-mix(in srgb,var(--cc-color,var(--c5)) 12%,white);color:var(--cc-color,var(--c5));border-radius:20px;padding:4px 9px;white-space:nowrap;}
+.cc-row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--border);}
+.cc-row:last-of-type{border-bottom:none;}
+.cc-lbl{font-size:11px;color:var(--muted);}
+.cc-v{font-size:13px;font-weight:500;color:var(--c1);}
+.cc-v.neg{color:#c0392b;font-weight:600;}
+.cc-v.pos{color:var(--c3);}
+.cc-total{margin-top:14px;padding-top:14px;border-top:2px solid var(--border);display:flex;justify-content:space-between;align-items:baseline;}
+.cc-total-lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.cc-total-v{font-family:var(--ff);font-size:20px;font-weight:800;color:#c0392b;}
+.cc-net{margin-top:8px;display:flex;justify-content:space-between;align-items:baseline;}
+.cc-net-lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.cc-net-v{font-family:var(--ff);font-size:20px;font-weight:800;color:var(--c3);}
+
+/* NOTE */
+.note{font-size:11.5px;color:var(--muted);line-height:1.7;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:10px;border-left:3px solid var(--c5);}
+.note strong{color:var(--c3);}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+
+  <h1>Fiscalité à la sortie de<span class="accent">vos assurances vie actuelles</span></h1>
+  <p>Simulation du coût fiscal d'un rachat total simultané des trois contrats (Generali, SwissLife, MACSF) en 2026, afin de réinvestir sur la nouvelle allocation Patrimy en Assurance-Vie Luxembourgeoise.</p>
+</div>
+
+<!-- KPI STRIP -->
+<div class="kpi-strip">
+  <div class="kpi" style="--kpi-accent:#8dd4c4">
+    <div class="dot"></div>
+    <div class="kpi-tag">Valeur brute totale</div>
+    <div class="kpi-val">500 995 €</div>
+    <div class="kpi-sub">3 contrats au 31/12/2025</div>
+  </div>
+  <div class="kpi" style="--kpi-accent:#8dd4c4">
+    <div class="dot"></div>
+    <div class="kpi-tag">Capital versé (non imposable)</div>
+    <div class="kpi-val">356 599 €</div>
+    <div class="kpi-sub">Primes totales investies</div>
+  </div>
+  <div class="kpi" style="--kpi-accent:#0d8c74">
+    <div class="dot"></div>
+    <div class="kpi-tag">Plus-values imposables</div>
+    <div class="kpi-val">~144 400 €</div>
+    <div class="kpi-sub">Seule base taxable</div>
+  </div>
+  <div class="kpi dark">
+    <div class="dot"></div>
+    <div class="kpi-tag">Charge fiscale totale</div>
+    <div class="kpi-val">~37 963 €</div>
+    <div class="kpi-sub">IR + prélèvements sociaux</div>
+  </div>
+</div>
+
+<!-- TABLEAU RECAPITULATIF -->
+<div class="table-card">
+  <div class="table-tag">Tableau récapitulatif · Fiscalité par contrat</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Contrat</th>
+        <th>Valeur brute</th>
+        <th>Capital versé</th>
+        <th>Plus-value</th>
+        <th>IR (PFU)</th>
+        <th>Prél. sociaux 17,2 %</th>
+        <th>Total fiscalité</th>
+        <th>Net perçu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="tag-contrat">
+            <div class="tag-dot" style="background:#8dd4c4"></div>
+            <div>
+              <div style="font-weight:600">Ex Direct · Generali</div>
+              <div style="font-size:11px;color:var(--muted)">Ouvert oct. 2013 · 12 ans</div>
+            </div>
+          </div>
+        </td>
+        <td>22 939 €</td>
+        <td class="val-muted">~14 000 €</td>
+        <td>~8 939 €</td>
+        <td class="val-neg">0 €</td>
+        <td class="val-neg">1 537 €</td>
+        <td class="val-neg" style="font-family:var(--ff);font-size:15px">1 537 €</td>
+        <td class="val-pos" style="font-family:var(--ff);font-size:15px">21 402 €</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="tag-contrat">
+            <div class="tag-dot" style="background:#0a6e5c"></div>
+            <div>
+              <div style="font-weight:600">Titres@Vie · SwissLife</div>
+              <div style="font-size:11px;color:var(--muted)">Ouvert juin 2012 · 13 ans</div>
+            </div>
+          </div>
+        </td>
+        <td>271 429 €</td>
+        <td class="val-muted">177 734 €</td>
+        <td>~93 695 €</td>
+        <td class="val-neg">7 781 €</td>
+        <td class="val-neg">16 116 €</td>
+        <td class="val-neg" style="font-family:var(--ff);font-size:15px">23 897 €</td>
+        <td class="val-pos" style="font-family:var(--ff);font-size:15px">247 532 €</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="tag-contrat">
+            <div class="tag-dot" style="background:#062e28"></div>
+            <div>
+              <div style="font-weight:600">RES Multisupport · MACSF</div>
+              <div style="font-size:11px;color:var(--muted)">Ouvert juil. 2002 · 23 ans</div>
+            </div>
+          </div>
+        </td>
+        <td>206 627 €</td>
+        <td class="val-muted">164 865 €</td>
+        <td>~41 762 €</td>
+        <td class="val-neg">5 346 €</td>
+        <td class="val-neg">7 183 €</td>
+        <td class="val-neg" style="font-family:var(--ff);font-size:15px">12 529 €</td>
+        <td class="val-pos" style="font-family:var(--ff);font-size:15px">194 098 €</td>
+      </tr>
+      <tr class="total-row">
+        <td>Total consolidé</td>
+        <td>500 995 €</td>
+        <td style="color:var(--muted)">356 599 €</td>
+        <td>~144 396 €</td>
+        <td style="color:#c0392b">13 127 €</td>
+        <td style="color:#c0392b">24 836 €</td>
+        <td style="color:#c0392b;font-size:18px">~37 963 €</td>
+        <td style="color:var(--c3);font-size:18px">~463 032 €</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Ce que ça coûte concrètement</div>
+    <div class="hero-title">Un coût fiscal amorti<br>en moins de 7 mois</div>
+    <div class="hero-body">À 8,9 %/an sur 790 000 €, la nouvelle allocation génère ~70 000 € de rendement dès la première année. Le coût fiscal de ~37 963 € est donc remboursé par la performance en moins de 7 mois — avant même la fin de la première année d'investissement.</div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-label">Capital net disponible</div>
+    <div class="hero-amount">463 032 €</div>
+    <div class="hero-sub">soit 7,6 % du capital brut</div>
+  </div>
+</div>
+
+
+</body>
+</html>
